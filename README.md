@@ -1,32 +1,99 @@
-# React + TypeScript + Vite
+# GerakTepat
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplikasi web analisis gerakan latihan bodyweight berbasis Computer Vision yang berjalan langsung di browser menggunakan kamera perangkat dan MediaPipe Pose Landmarker (33 titik sendi).
 
-Currently, two official plugins are available:
+## Fitur Utama
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Rencana Latihan**: Program latihan 14 hari dengan target repetisi, durasi, jeda istirahat, dan progres harian yang tersimpan otomatis.
+- **Eksplorasi Gerakan**: Daftar 16 gerakan bodyweight dengan filter area tubuh, level, durasi, pencarian, serta fitur uji bingkai kamera.
+- **Analisis Kamera CV**:
+  - Deteksi 33 titik sendi secara langsung melalui webcam (WebRTC + MediaPipe).
+  - Perhitungan sudut sendi, akurasi postur per frame, penghitung repetisi otomatis, dan timer tahan untuk gerakan statis.
+  - Panduan suara Bahasa Indonesia menggunakan Web Speech API.
+  - Tab **Model 2D** (animasi stickman sesuai gerakan) dan tab **Anatomi** (otot yang bekerja).
+- **Laporan & Riwayat**: Ringkasan rata-rata akurasi, estimasi kalori, total repetisi, grafik batang akurasi sesi, dan daftar riwayat yang disimpan di `localStorage`.
 
-## React Compiler
+Semua pemrosesan video dan pose berjalan lokal di browser pengguna tanpa mengirim rekaman kamera ke server.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Daftar Gerakan yang Didukung (16 Gerakan)
 
-## Expanding the Oxlint configuration
+1. Mountain Climber
+2. Deep Squat
+3. Standard Push-Up
+4. Forearm Plank
+5. Alternating Lunges
+6. Glute Bridge
+7. Jumping Jacks
+8. Bicycle Crunch
+9. Bodyweight Burpee
+10. High Knees
+11. Wall Sit
+12. Side Plank
+13. Tricep Dips
+14. Superman Extension
+15. Calf Raises
+16. Russian Twist
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Teknologi
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- React 19 + TypeScript
+- Vite
+- MediaPipe Tasks Vision (`@mediapipe/tasks-vision`)
+- Lucide React (`lucide-react`)
+
+## Cara Menjalankan di Lokal
+
+Pastikan Node.js dan npm sudah terpasang, lalu jalankan perintah berikut di folder `geraktepat-web`:
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Buka browser dan akses `http://localhost:5173/`.
+
+## Build Produksi
+
+```bash
+npm run build
+npm run preview
+```
+
+## Menjalankan dengan Docker
+
+```bash
+docker build -t geraktepat-web .
+docker run -d -p 8080:80 geraktepat-web
+```
+
+Setelah berjalan, buka `http://localhost:8080/`.
+
+## Struktur Folder
+
+```text
+geraktepat-web/
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── CVViewport.tsx
+│   │   ├── ExerciseIllustrations.tsx
+│   │   └── Layout.tsx
+│   ├── data/
+│   │   └── exercises.ts
+│   ├── pages/
+│   │   ├── AnalisisKameraCV.tsx
+│   │   ├── EksplorasiGerakan.tsx
+│   │   ├── LaporanRiwayat.tsx
+│   │   └── RencanaLatihan.tsx
+│   ├── utils/
+│   │   ├── poseAnalysis.ts
+│   │   └── stickmanRenderer.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── Dockerfile
+├── .dockerignore
+├── index.html
+└── package.json
+```
